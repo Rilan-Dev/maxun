@@ -4,11 +4,9 @@
 
 # misc
 .DS_Store
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
-.env
 
 /.idea
 
@@ -17,3 +15,4 @@
 /build
 
 package-lock.json
+config.bat

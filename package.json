@@ -100,13 +100,13 @@
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "scripts": {
-    "start": "npm run build:server && concurrently -k \"npm run server\" \"npm run client\"",
+    "start": "node init && npm run build:server && concurrently -k \"npm run server\" \"npm run client\"",
     "server": "cross-env NODE_OPTIONS='--max-old-space-size=4096' node server/dist/server/src/server.js",
-    "start:dev": "concurrently -k \"npm run server:dev\" \"npm run client\"",
+    "start:dev": "node init && concurrently -k \"npm run server:dev\" \"npm run client\"",
     "server:dev": "cross-env NODE_OPTIONS='--max-old-space-size=4096' nodemon server/src/server.ts",
     "client": "vite",
-    "build": "vite build",
-    "build:server": "tsc -p server/tsconfig.json",
+    "build": "node init && vite build",
+    "build:server": "node init && tsc -p server/tsconfig.json",
     "preview": "vite preview",
     "lint": "./node_modules/.bin/eslint .",
     "migrate": "sequelize-cli db:migrate",
